@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sridarsan P portfolio</title>
+<meta name="claude:search" content="A personal research portfolio website for a mechanical and robotics engineering student. It presents pneumatic actuators, a skull-mounted surgical robot, a stepper motor, a biomechanics study and a medical device project with photos, short videos, key results and a publication list. It looks like an engineering datasheet with a cobalt band, white panels and red accents.">
+<meta name="description" content="Sridarsan P: medical robotics, MRI-compatible pneumatic actuation and mechanism design. Research at IIT Madras and NIT Trichy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#10131a,#e9ecf6);--mute:light-dark(#4a5163,#a6aec4);--cob:light-dark(#1240e0,#2b55f0);--pale:light-dark(#eef2ff,#121a33);--red:light-dark(#d7263d,#ff5a6e);--line:light-dark(#d7ddf0,#222b48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:clamp(22px,2.6vw,28px)}
+a{color:inherit}img,video{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--cob);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav b{font-family:"Space Grotesk",sans-serif;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;padding:6px 2px;opacity:.9}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+@media(max-width:620px){nav .links{display:none}}
+</style>
+<nav><div class="wrap"><b>Sridarsan P</b><span class="links"><a href="#research">Research</a> &nbsp; <a href="#projects">Projects</a> &nbsp; <a href="#publications">Publications</a> &nbsp; <a href="#about">About</a></span> <a href="cv.pdf">CV</a></div></nav>
+
+<style>
+.hero{background:var(--cob);color:#fff;padding-top:clamp(24px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero p{font-size:clamp(17px,1.6vw,19px);max-width:36em;color:#e3e9ff}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px;padding:0;list-style:none}
+.tags li{border:1px solid #ffffff66;border-radius:99px;padding:5px 12px;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#fff;color:#0d2a9e;font-weight:600;text-decoration:none}
+.btn.o{background:transparent;color:#fff;border:1.5px solid #fff}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hero figure{margin:0;justify-self:center;width:min(100%,420px)}
+.hero video{width:100%;aspect-ratio:9/16;max-height:72vh;object-fit:cover;border-radius:14px;background:#0d2a9e;box-shadow:0 24px 48px #00000040}
+.hero figcaption{font-size:14px;color:#d6defc;margin-top:10px}
+.mail{font-size:15px;color:#d6defc;margin-top:14px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero video{max-height:60vh;aspect-ratio:3/4}}
+</style>
+<header class="hero band"><div class="wrap">
+  <div>
+    <h1>Pneumatic actuators and image-guided robots for surgery</h1>
+    <p>I'm Sridarsan, a final-year Production Engineering student at NIT Trichy and an exchange student at IIT Madras. I design, build and test pneumatic motors meant for MRI-compatible robots, and a skull-mounted robot for CT-guided neurosurgery, from mechanism design and kinematics to 3D-printed prototypes and bench testing.</p>
+    <ul class="tags"><li>Medical devices</li><li>Surgical robotics</li><li>MRI-compatible pneumatic actuation</li><li>Mechanism design</li></ul>
+    <div class="btns"><a class="btn" href="#research">See my research</a><a class="btn o" href="cv.pdf">Download CV</a><a class="btn o" href="https://linkedin.com/in/sridarsan">LinkedIn</a></div>
+    <p class="mail">sridarsan.nitt@gmail.com</p>
+  </div>
+  <figure>
+    <video src="assets/pneuvern.mp4" poster="assets/pneuvern-poster.jpg" autoplay muted loop playsinline aria-label="PneuVern motor spinning its output arm on compressed air"></video>
+    <figcaption>PneuVern, my pneumatic rotary motor, running on compressed air at IIT Madras.</figcaption>
+  </figure>
+</div></header>
+
+<style>
+.facts{background:var(--pale);padding-block:22px}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.facts .wrap>div{border-left:3px solid var(--red);padding-left:12px}
+.facts b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,2.6vw,30px)}
+.facts span{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="facts band" aria-label="Highlights"><div class="wrap">
+  <div><b>1 patent</b><span>published Indian application (IIT Madras)</span></div>
+  <div><b>IPRoMM 2026</b><span>accepted paper, Springer proceedings</span></div>
+  <div><b>SIH 2024</b><span>Smart India Hackathon winner (EchoTono)</span></div>
+  <div><b>3 manuscripts</b><span>in preparation (T-MECH, JMRR, JEK)</span></div>
+</div></section>
+
+<style>
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:28px}
+.sec-head p{color:var(--mute);margin:0;max-width:40em}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.proj:nth-of-type(even) .media{order:-1}
+.meta{font-size:14px;color:var(--mute);margin:8px 0 14px}
+.proj ul{padding-left:1.1em;margin:12px 0}
+.proj li{margin-bottom:6px}
+.nums{display:flex;flex-wrap:wrap;gap:12px 28px;margin:18px 0 6px}
+.nums div{min-width:110px}
+.nums b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(26px,3vw,34px);color:var(--cob)}
+.nums span{font-size:13px;color:var(--mute)}
+.media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.media figure{margin:0}
+.media .wide{grid-column:1/-1}
+.media img,.media video{width:100%;border-radius:10px;background:var(--pale);object-fit:cover}
+.media figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.proj.solo{grid-template-columns:1fr}.proj.solo>div{max-width:70ch}
+.note{font-size:14px;background:var(--pale);border-radius:8px;padding:10px 12px;margin-top:14px}
+@media(max-width:820px){.proj{grid-template-columns:1fr}.proj:nth-of-type(even) .media{order:0}}
+</style>
+<section id="research" class="band"><div class="wrap">
+  <div class="sec-head"><h2>Research</h2><p>Each project lists what I did myself, the measured results and what is still being tested.</p></div>
+
+  <article class="proj">
+    <div>
+      <h3>PneuVern: a pneumatic rotary motor for MRI-compatible robotics</h3>
+      <p class="meta">Jul 2026 to present · INSPIRE Lab, IIT Madras · Supervisor: Dr. Nirav Patel</p>
+      <p>Electric motors can't be used inside an MRI scanner, so surgical robots there need actuators made without metal or magnets. In PneuVern, a rotating-nozzle reaction drive also carries a dual-ring (Wolfrom-type) planetary reducer: two internal rings, 30 teeth fixed and 28 teeth output, give a 14:1 reduction in one stage, and two opposed nozzle paths drive it both ways.</p>
+      <div class="nums">
+        <div><b>149.9 rpm</b><span>no-load, CW, 4 bar (±2.5, n = 20)</span></div>
+        <div><b>124.5 rpm</b><span>no-load, CCW (±2.3, n = 20)</span></div>
+        <div><b>≈13.5 mN·m</b><span>stall torque (n = 22)</span></div>
+        <div><b>14 : 1</b><span>single-stage reduction</span></div>
+      </div>
+      <ul>
+        <li>Designed and FDM-printed the whole motor; measured speed with 240 fps video and torque with a six-axis force/torque sensor.</li>
+        <li>Building a reflective fibre-optic encoder (optics modelled in Ansys Speos): 0.16° output resolution on the bench, now being fitted into the motor.</li>
+      </ul>
+      <p class="note">MRI-compatibility testing inside a scanner is planned; it has not been done yet.</p>
+    </div>
+    <div class="media">
+      <figure><img src="assets/pneuvern-arm.jpg" alt="PneuVern motor, a red and white printed body with a white output arm" loading="lazy"><figcaption>Prototype with its output arm</figcaption></figure>
+      <figure><img src="assets/pneuvern-rig.jpg" alt="PneuVern motor mounted on a test plate beside a sliding sensor mount" loading="lazy"><figcaption>Torque test set-up</figcaption></figure>
+      <figure class="wide"><img src="assets/pneuvern-bench.jpg" alt="Bench with pressure supply, solenoid valves, controller board and the motor" loading="lazy"><figcaption>Pneumatic bench: supply, valves, controller</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div>
+      <h3>Skull-mounted 4-DOF robot for CT-guided neurosurgery</h3>
+      <p class="meta">May 2026 to present · Team project, INSPIRE Lab, IIT Madras · Supervisor: Dr. Nirav Patel</p>
+      <p>A compact robot (144 × 112.8 × 34 mm) that mounts on the skull and reaches the whole brain through a single burr hole, using a direct-drive sliding-arch mechanism with no cable transmission and no stereotactic frame.</p>
+      <ul>
+        <li>Co-designed the first prototype; designed the sliding arches, motor mounts, cardan joints, skull mount and needle guide (CAD, fits, 3D printing, assembly).</li>
+        <li>Derived closed-form arch kinematics and ran a workspace-versus-error study to set dimensions; rebuilt the chassis as one monolithic part with optical limit sensors for self-homing.</li>
+        <li>Set up optical motion capture to re-validate accuracy; a sterilisable version with a disposable guide is in progress.</li>
+      </ul>
+      <div class="nums">
+        <div><b>2.66 mm</b><span>mean error, X (10 CT targets)</span></div>
+        <div><b>3.85 mm</b><span>mean error, Y</span></div>
+        <div><b>~1.1 mm</b><span>repeatability</span></div>
+      </div>
+    </div>
+    <div class="media">
+      <figure class="wide"><img src="assets/neuro-robot.jpg" alt="Prototype skull-mounted robot with stacked curved metal arches and a vertical needle" loading="lazy" style="max-width:460px"><figcaption>Prototype with sliding arches and needle guide</figcaption></figure>
+      <figure class="wide"><img src="assets/neuro-cad.png" alt="CAD view labelling set screw, calibration rods and home position" loading="lazy" style="max-width:420px;background:#fff"><figcaption>CAD: calibration rods and home position used for self-homing</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div>
+      <h3>Compact pneumatic stepper motor</h3>
+      <p class="meta">Dec 2025 to Jun 2026 · Research intern, IIT Madras · Supervisor: Dr. Nirav Patel</p>
+      <p>A 32 mm stepper in which three pistons, fired in sequence, push a 31-tooth rotor around inside a 32-tooth stator. Because the tooth counts differ by one, each step turns the rotor 3.87°, or 93 steps per revolution. I set the piston phasing analytically and checked it in CAD for stator tooth counts from 30 to 54.</p>
+      <div class="nums">
+        <div><b>3.87°</b><span>step, 93 steps/rev</span></div>
+        <div><b>1–9 rpm</b><span>at 2–4 bar, set by valve timing</span></div>
+        <div><b>21 ± 4 mN·m</b><span>mean torque, 3 bar (n = 16)</span></div>
+      </div>
+      <ul>
+        <li>Led design, fabrication and testing: FDM PLA body (non-ferromagnetic apart from one bearing), ESP32 + MOSFET + solenoid-valve controller, torque measured with an ATI Mini40 sensor.</li>
+        <li>Outputs: a published Indian patent application and the IPRoMM 2026 paper (see Publications).</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="wide"><video src="assets/stepper.mp4" poster="assets/stepper-poster.jpg" autoplay muted loop playsinline aria-label="Stepper motor turning its lever arm against a sensor on a test rail"></video><figcaption>Stepping against the torque sensor</figcaption></figure>
+      <figure><img src="assets/stepper-render.jpg" alt="CAD render of the stepper showing the toothed stator ring" loading="lazy"><figcaption>CAD: toothed stator and rotor</figcaption></figure>
+      <figure><img src="assets/stepper-core.jpg" alt="Printed stepper with the rotor and bearing sitting inside the toothed stator" loading="lazy"><figcaption>Printed rotor inside the stator</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div>
+      <h3>Does the court surface change how badminton players lunge?</h3>
+      <p class="meta">Oct 2025 to present · NIT Trichy · Supervisor: Dr. Sreejith Mohan</p>
+      <p>Fourteen male amateur players lunged on a sprung wooden court and on a synthetic court. We recorded 8-channel surface EMG (Delsys Trigno) with OpenCap markerless motion capture, extracted muscle synergies with non-negative matrix factorisation, and compared waveforms with statistical non-parametric mapping.</p>
+      <div class="nums">
+        <div><b>97% · 93%</b><span>cross-surface reconstruction, wooden · synthetic lunges</span></div>
+        <div><b>3</b><span>synergies most often needed</span></div>
+      </div>
+      <p>Synergies from one court rebuilt the other court's lunges almost as well as same-court synergies (a small but significant loss), and no other surface difference survived correction: coordination is largely the same on both courts.</p>
+    </div>
+    <div class="media">
+      <figure class="wide"><img src="assets/bio-vaf.jpg" alt="Line charts of variance accounted for: same surface about 0.92, other surface about 0.91, chance about 0.72, for wooden and synthetic lunges" loading="lazy" style="background:#fff"><figcaption>Held-out lunges are reconstructed almost as well by the other court's synergies as by their own</figcaption></figure>
+      <figure class="wide"><img src="assets/bio-synergies.jpg" alt="Bar charts of muscle weightings and activation curves for three synergies on wooden and synthetic courts" loading="lazy" style="background:#fff"><figcaption>Three synergies: weightings (left) and activation (right)</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="proj solo">
+    <div>
+      <h3>Rupert's-drop thermoelasticity and peridynamics</h3>
+      <p class="meta">May 2025 to Feb 2026 · IIT Madras · Supervisor: Dr. Anirudh Udupa</p>
+      <ul>
+        <li>Built transient thermoelastic models of Rupert's drops in Python and COMSOL (1-D and axisymmetric) and identified a thermal neutral point that stays at constant temperature during cooling.</li>
+        <li>Wrote a Python tool that turns CAD/FEM meshes into LAMMPS peridynamics inputs (particles, bonds, boundary conditions), validated on notched-beam and plate-with-hole benchmarks.</li>
+      </ul>
+    </div>
+  </article>
+</div></section>
+
+<style>
+.dark{background:#10131a;color:#eef1fa}
+.dark .meta,.dark figcaption,.dark .sec-head p{color:#aab2c8}
+.dark .proj{border-color:#2a3145}
+.dark .nums b{color:#ff6b7d}
+.dark .nums span{color:#aab2c8}
+</style>
+<section id="projects" class="band dark"><div class="wrap">
+  <div class="sec-head"><h2>Projects</h2><p>Hackathon work that turned into longer-running device development.</p></div>
+  <article class="proj" style="border-top:0">
+    <div>
+      <h3>EchoTono: non-contact glaucoma screening</h3>
+      <p class="meta">Jul 2024 to present · Team lead · With Dr. Prasanth</p>
+      <p>A low-cost, portable device that estimates intraocular pressure without touching the eye. I led the team through mechanical design, acoustic sensing, embedded electronics and signal acquisition, and built a silicone eye phantom to calibrate pressure estimates with machine learning.</p>
+      <div class="nums">
+        <div><b>Winner</b><span>Smart India Hackathon 2024, ₹1,00,000</span></div>
+        <div><b>Top 13</b><span>Shaastra Innovation Fair, IIT Madras</span></div>
+      </div>
+      <p>Also: <b>Generative Forms</b>, a handwriting-transformer and OpenCV pipeline that makes synthetic medical forms for OCR training without patient data (hackathon winner, Optisol Business Solutions, Sep 2025).</p>
+    </div>
+    <div class="media">
+      <figure class="wide"><img src="assets/echotono.jpg" alt="EchoTono headset-style prototype with eye openings" loading="lazy"><figcaption>EchoTono prototype</figcaption></figure>
+      <figure class="wide"><img src="assets/sih-winner.jpg" alt="Sridarsan holding the Smart India Hackathon winner trophy and cheque" loading="lazy"><figcaption>Smart India Hackathon 2024 grand finale</figcaption></figure>
+    </div>
+  </article>
+</div></section>
+
+<style>
+.pubs{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.pubs li{background:var(--pale);border-radius:10px;padding:14px 16px}
+.pubs i{font-style:normal;font-weight:600;color:var(--cob);display:block;font-size:14px;margin-bottom:2px}
+</style>
+<section id="publications" class="band"><div class="wrap">
+  <div class="sec-head"><h2>Patents and publications</h2></div>
+  <ul class="pubs">
+    <li><i>Published patent application</i>Sridarsan P, Niravkumar A. Patel, Pantithuanliu Kamei, Hargun Kaur Matharu. "A pneumatic rotary actuator." Indian Patent Application No. 202641141353 (applicant: IIT Madras); filed 26 Nov 2026, published 4 Dec 2026, Official Journal of the Patent Office No. 49/2026.</li>
+    <li><i>Accepted</i>Pantithuanliu Kamei, Sridarsan P, Hargun Kaur Matharu, Niravkumar A. Patel. "Design and experimental characterization of a pneumatic stepper motor." IPRoMM 2026, Bengaluru; to be presented 22 Dec 2026; Springer proceedings.</li>
+    <li><i>In preparation</i>Sridarsan P, Niravkumar A. Patel. "The PneuVern motor: a pneumatic compound-planetary rotary actuator for MRI-compatible robotics." Target: IEEE/ASME Transactions on Mechatronics.</li>
+    <li><i>In preparation</i>Naveen Prasad Rajendran, Sridarsan P, Anirudh Pandalai, Niravkumar A. Patel. Skull-mounted 4-DOF robot for CT-guided neurosurgery. Target: Journal of Medical Robotics Research.</li>
+    <li><i>In preparation</i>Arun, Sridarsan P, Sreejith Mohan. "Effect of court surface on lower-limb muscle synergies, activation and kinematics during the badminton forward lunge." Target: Journal of Electromyography and Kinesiology.</li>
+  </ul>
+</div></section>
+
+<style>
+#about{background:var(--pale)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.cols h3{font-size:20px;margin-bottom:10px}
+.cols ul{margin:0;padding-left:1.1em}.cols li{margin-bottom:8px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+</style>
+<section id="about" class="band"><div class="wrap">
+  <div class="sec-head"><h2>About</h2></div>
+  <div class="cols">
+    <div><h3>Education</h3><ul>
+      <li><b>NIT Tiruchirappalli</b>, B.Tech. Production Engineering, minor in Electrical and Electronics Engineering, 2023 to 2027. CGPA 8.59/10.</li>
+      <li><b>IIT Madras</b>, academic exchange student, May 2026 to summer 2027: Introduction to Robotics, Field and Service Robotics, Biomedical Sensors and Measurements; Robot Control, Motion Planning and Design of Implantable and Surgical Devices from Jan 2027.</li>
+    </ul></div>
+    <div><h3>Skills</h3><ul>
+      <li><b>CAD and simulation:</b> SolidWorks (CSWP, CSWA), Fusion 360, Creo, Ansys Workbench, Ansys Speos, COMSOL</li>
+      <li><b>Robotics and control:</b> closed-form kinematics, ROS, Gazebo, MATLAB/Simulink, ESP32 and Arduino in C</li>
+      <li><b>Build and test:</b> FDM printing, pneumatic circuits, force/torque sensing, optical motion capture</li>
+      <li><b>Biomechanics and code:</b> surface EMG, OpenCap, OpenSim, NMF, SnPM; Python, MATLAB, PyTorch, LAMMPS</li>
+    </ul></div>
+    <div><h3>Beyond the lab</h3><ul>
+      <li>Captain, NIT Trichy athletics team (2025–26): Inter-NIT Athletics Championship title; individual gold in discus.</li>
+      <li>Head, Events Team, Festember; Deputy Manager, NSS (three blood-donation camps); Product Designer, Designers' Consortium.</li>
+      <li>Olympic-distance triathlete; taekwondo gold, Indo-Malaysia Championship.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<style>
+footer{background:var(--cob);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer h2{font-size:clamp(24px,3vw,32px)}
+footer p{margin:4px 0 0;color:#d6defc}
+</style>
+<footer class="band"><div class="wrap">
+  <div><h2>Get in touch</h2><p>sridarsan.nitt@gmail.com · <a href="https://linkedin.com/in/sridarsan">linkedin.com/in/sridarsan</a></p></div>
+  <div class="btns"><a class="btn" href="mailto:sridarsan.nitt@gmail.com">Email me</a><a class="btn o" href="cv.pdf">Download CV</a></div>
+</div></footer>
+
+</body>
+</html>
