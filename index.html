@@ -98,6 +98,23 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 .media .wide{grid-column:1/-1}
 .media img,.media video{width:100%;border-radius:10px;background:var(--pale);object-fit:cover}
 .media figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.spec{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr);margin:22px 0 0;font-size:15px;line-height:1.45;border-top:2px solid var(--ink)}
+.spec dt,.spec dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+.spec dt{color:var(--mute);padding-right:14px}
+.spec dd b{color:var(--cob)}
+.spec-t{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:15px;margin:26px 0 0;color:var(--red)}
+.dial{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:center;margin-top:22px;background:var(--pale);border-radius:12px;padding:16px}
+.dial svg{width:100%;height:auto;display:block}
+.dial p{margin:0 0 8px;font-size:15px}
+.dial .ctr{font-family:"Space Grotesk",sans-serif;font-size:26px;color:var(--cob);margin:0}
+.dial button{min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--cob);background:transparent;color:var(--cob);font:600 15px Inter,sans-serif;cursor:pointer}
+.dial button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:520px){.dial{grid-template-columns:1fr}.dial svg{max-width:240px;margin:auto}}
+.media img{cursor:zoom-in}
+dialog#lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
+dialog#lb::backdrop{background:#0a0d18e6}
+dialog#lb img{max-width:94vw;max-height:90vh;border-radius:10px;cursor:zoom-out}
+dialog#lb p{color:#e9ecf6;font-size:14px;margin:8px 0 0;text-align:center}
 .proj.solo{grid-template-columns:1fr}.proj.solo>div{max-width:70ch}
 .note{font-size:14px;background:var(--pale);border-radius:8px;padding:10px 12px;margin-top:14px}
 @media(max-width:820px){.proj{grid-template-columns:1fr}.proj:nth-of-type(even) .media{order:0}}
@@ -120,6 +137,15 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
         <li>Designed and FDM-printed the whole motor; measured speed with 240 fps video and torque with a six-axis force/torque sensor.</li>
         <li>Building a reflective fibre-optic encoder (optics modelled in Ansys Speos): 0.16° output resolution on the bench, now being fitted into the motor.</li>
       </ul>
+      <p class="spec-t">Spec sheet</p>
+      <dl class="spec">
+        <dt>Drive principle</dt><dd>Rotating-nozzle reaction drive (air jets); the nozzle arm is the planet carrier</dd>
+        <dt>Reducer</dt><dd>Dual-ring Wolfrom planetary: 30-tooth fixed ring, 28-tooth output ring, shared 30 mm pitch diameter</dd>
+        <dt>Ratio</dt><dd>28 ÷ (30 − 28) = <b>14 : 1</b> in one stage</dd>
+        <dt>Direction</dt><dd>Two opposed nozzle paths, CW and CCW</dd>
+        <dt>Supply</dt><dd>Compressed air, tested at 4 bar</dd>
+        <dt>Feedback</dt><dd>Reflective fibre-optic encoder, 0.16° at the output (bench)</dd>
+      </dl>
       <p class="note">MRI-compatibility testing inside a scanner is planned; it has not been done yet.</p>
     </div>
     <div class="media">
@@ -144,6 +170,16 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
         <div><b>3.85 mm</b><span>mean error, Y</span></div>
         <div><b>~1.1 mm</b><span>repeatability</span></div>
       </div>
+      <p class="spec-t">Spec sheet</p>
+      <dl class="spec">
+        <dt>Degrees of freedom</dt><dd>4</dd>
+        <dt>Envelope</dt><dd>144 × 112.8 × 34 mm</dd>
+        <dt>Mechanism</dt><dd>Direct-drive sliding arches with cardan joints; no cables</dd>
+        <dt>Mounting</dt><dd>On the skull, frameless, through one burr hole</dd>
+        <dt>Kinematics</dt><dd>Closed-form arch model; dimensions set by a workspace-versus-error study</dd>
+        <dt>Homing</dt><dd>Optical limit sensors and calibration rods (self-homing)</dd>
+        <dt>Validation</dt><dd>CT-guided tabletop targeting (10 targets); optical motion capture</dd>
+      </dl>
     </div>
     <div class="media">
       <figure class="wide"><img src="assets/neuro-robot.jpg" alt="Prototype skull-mounted robot with stacked curved metal arches and a vertical needle" loading="lazy" style="max-width:460px"><figcaption>Prototype with sliding arches and needle guide</figcaption></figure>
@@ -165,11 +201,33 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
         <li>Led design, fabrication and testing: FDM PLA body (non-ferromagnetic apart from one bearing), ESP32 + MOSFET + solenoid-valve controller, torque measured with an ATI Mini40 sensor.</li>
         <li>Outputs: a published Indian patent application and the IPRoMM 2026 paper (see Publications).</li>
       </ul>
+      <div class="dial" aria-label="Animated schematic of the stepper indexing">
+        <svg id="dial" viewBox="0 0 240 240" role="img" aria-label="Rotor pointer advancing one 3.87 degree step per piston pulse"></svg>
+        <div>
+          <p class="ctr" id="ctr">Step 0 / 93 · 0.00°</p>
+          <p>Each piston pulse (A, B, C in turn) moves the rotor one step: a third of a rotor tooth pitch, 360° ÷ 31 ÷ 3 = 3.87°. Three pulses = one tooth; 93 pulses = one turn.</p>
+          <p style="font-size:13px;color:var(--mute)">Schematic of the indexing only, not the internal geometry.</p>
+          <button id="dialbtn" type="button">Pause</button>
+        </div>
+      </div>
+      <p class="spec-t">Spec sheet</p>
+      <dl class="spec">
+        <dt>Architecture</dt><dd>Three-piston, tooth-mismatch stepper</dd>
+        <dt>Rotor / stator</dt><dd>31 teeth / 32 teeth</dd>
+        <dt>Step angle</dt><dd>360° ÷ (3 × 31) = <b>3.87°</b>, 93 steps per revolution</dd>
+        <dt>Body</dt><dd>32 mm, FDM PLA; one bearing is the only ferromagnetic part</dd>
+        <dt>Actuation</dt><dd>3 solenoid valves, ESP32 with MOSFET drivers</dd>
+        <dt>Supply</dt><dd>2–4 bar compressed air</dd>
+        <dt>Speed</dt><dd>1–9 rpm, set by valve timing</dd>
+        <dt>Torque</dt><dd>21 ± 4 mN·m at 3 bar (ATI Mini40, n = 16)</dd>
+        <dt>Phasing check</dt><dd>CAD sweep over 30–54 stator teeth, 0.5° engagement tolerance</dd>
+      </dl>
     </div>
     <div class="media">
       <figure class="wide"><video src="assets/stepper.mp4" poster="assets/stepper-poster.jpg" autoplay muted loop playsinline aria-label="Stepper motor turning its lever arm against a sensor on a test rail"></video><figcaption>Stepping against the torque sensor</figcaption></figure>
       <figure><img src="assets/stepper-render.jpg" alt="CAD render of the stepper showing the toothed stator ring" loading="lazy"><figcaption>CAD: toothed stator and rotor</figcaption></figure>
       <figure><img src="assets/stepper-core.jpg" alt="Printed stepper with the rotor and bearing sitting inside the toothed stator" loading="lazy"><figcaption>Printed rotor inside the stator</figcaption></figure>
+      <figure class="wide"><img src="assets/stepper-bench.jpg" alt="Pneumatic bench with three solenoid valves, blue air lines and controller boards" loading="lazy"><figcaption>Valve bench: one solenoid valve per piston, ESP32 and MOSFET drivers</figcaption></figure>
     </div>
   </article>
 
@@ -183,6 +241,16 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
         <div><b>3</b><span>synergies most often needed</span></div>
       </div>
       <p>Synergies from one court rebuilt the other court's lunges almost as well as same-court synergies (a small but significant loss), and no other surface difference survived correction: coordination is largely the same on both courts.</p>
+      <p class="spec-t">Spec sheet</p>
+      <dl class="spec">
+        <dt>Design</dt><dd>Within-subject; sprung wooden vs synthetic court; 3 forward lunges per surface</dd>
+        <dt>Participants</dt><dd>15 male amateur players recruited, 14 analysed</dd>
+        <dt>EMG</dt><dd>8 leading-limb muscles (VL, VM, RF, ST, BF, GM, GL, TA), Delsys Trigno, normalised to MVC</dd>
+        <dt>Kinematics</dt><dd>OpenCap markerless capture: hip, knee and ankle angles, pelvis height</dd>
+        <dt>Synergies</dt><dd>Non-negative matrix factorisation; 3 synergies most often needed</dd>
+        <dt>Similarity test</dt><dd>Cross-surface reconstruction of held-out lunges against a permuted-weights chance level</dd>
+        <dt>Statistics</dt><dd>SnPM for waveforms; Wilcoxon signed-rank tests, corrected for multiple comparisons</dd>
+      </dl>
     </div>
     <div class="media">
       <figure class="wide"><img src="assets/bio-vaf.jpg" alt="Line charts of variance accounted for: same surface about 0.92, other surface about 0.91, chance about 0.72, for wooden and synthetic lunges" loading="lazy" style="background:#fff"><figcaption>Held-out lunges are reconstructed almost as well by the other court's synergies as by their own</figcaption></figure>
@@ -284,5 +352,41 @@ footer p{margin:4px 0 0;color:#d6defc}
   <div class="btns"><a class="btn" href="mailto:sridarsan.nitt@gmail.com">Email me</a><a class="btn o" href="cv.pdf">Download CV</a></div>
 </div></footer>
 
+<dialog id="lb" aria-label="Enlarged photo"><img id="lbimg" alt=""><p id="lbcap"></p></dialog>
+<script>
+{
+  const lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbcap');
+  document.querySelectorAll('.media img').forEach(im=>im.addEventListener('click',()=>{
+    li.src=im.src;li.alt=im.alt;lc.textContent=im.closest('figure')?.querySelector('figcaption')?.textContent||'';
+    if(lb.showModal)lb.showModal();
+  }));
+  lb.addEventListener('click',()=>lb.close());
+
+  const svg=document.getElementById('dial'),ctr=document.getElementById('ctr'),btn=document.getElementById('dialbtn');
+  const NS='http://www.w3.org/2000/svg',N=93,C=120;
+  const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+  svg.append(mk('circle',{cx:C,cy:C,r:104,fill:'none',stroke:'currentColor','stroke-opacity':.25,'stroke-width':2}));
+  for(let i=0;i<N;i++){const a=i*2*Math.PI/N,big=i%3===0,r1=big?92:96;
+    svg.append(mk('line',{x1:C+r1*Math.sin(a),y1:C-r1*Math.cos(a),x2:C+102*Math.sin(a),y2:C-102*Math.cos(a),stroke:'currentColor','stroke-opacity':big?.6:.3,'stroke-width':big?1.6:1}))}
+  const pist=['A','B','C'].map((L,k)=>{const a=k*2*Math.PI/3,x=C+70*Math.sin(a),y=C-70*Math.cos(a);
+    const g=mk('g',{});const c=mk('circle',{cx:x,cy:y,r:13,fill:'#d7263d','fill-opacity':.15,stroke:'#d7263d','stroke-width':1.5});
+    const t=mk('text',{x,y:y+5,'text-anchor':'middle','font-size':14,'font-family':'Space Grotesk, sans-serif',fill:'currentColor'});t.textContent=L;
+    g.append(c,t);svg.append(g);return c});
+  const rot=mk('g',{});
+  rot.append(mk('circle',{cx:C,cy:C,r:40,fill:'#1240e0','fill-opacity':.12,stroke:'#1240e0','stroke-width':2}));
+  rot.append(mk('line',{x1:C,y1:C,x2:C,y2:C-88,stroke:'#1240e0','stroke-width':4,'stroke-linecap':'round'}));
+  rot.append(mk('circle',{cx:C,cy:C,r:6,fill:'#1240e0'}));
+  svg.append(rot);svg.style.color=getComputedStyle(svg).color;
+  let n=0,timer=null;
+  const draw=()=>{rot.setAttribute('transform',`rotate(${(n%N)*360/N} ${C} ${C})`);
+    pist.forEach((c,k)=>c.setAttribute('fill-opacity',n>0&&(n-1)%3===k?.9:.15));
+    ctr.textContent=`Step ${n%N||(n?N:0)} / ${N} · ${((n%N||(n?N:0))*360/N).toFixed(2)}°`};
+  const play=()=>{timer=setInterval(()=>{n++;draw()},450);btn.textContent='Pause'};
+  const stop=()=>{clearInterval(timer);timer=null;btn.textContent='Play'};
+  btn.addEventListener('click',()=>timer?stop():play());
+  draw();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)stop();else play();
+}
+</script>
 </body>
 </html>
